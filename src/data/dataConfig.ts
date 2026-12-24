@@ -24,7 +24,7 @@ export const services: Service[] = [
       "Multi-omics data curation",
       "Standardized QC & bioinformatics",
     ],
-    image: "/services/service-01.avif",
+    image: "/services/service-01.jpg",
     testimonial:
       "BioCipher brought clarity, structure, and expertise to every stage of our clinical research journey.",
     author: "James Martin",
@@ -62,7 +62,7 @@ export const services: Service[] = [
       "Hospital infection intelligence",
       "Stewardship analytics workflows",
     ],
-    image: "/services/service-03.avif",
+    image: "/services/service-03.jpg",
     testimonial:
       "BioCipher helped us bring greater consistency and confidence to our clinical data processes.",
     author: "Daniel Carter",

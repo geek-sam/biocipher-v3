@@ -121,7 +121,7 @@ const FAQSection = () => {
                   onClick={() => handleCategoryChange(category.id)}
                   className={`min-h-12 shrink-0 cursor-pointer px-4 text-[15px] font-semibold transition-[border-radius,background-color,color] duration-500 sm:px-6 ${
                     isActive
-                      ? "rounded-[22px_5px] bg-ink text-white"
+                      ? "rounded-[22px_5px] bg-primary text-white"
                       : "rounded-[5px_22px] text-ink-2 hover:bg-white hover:text-ink"
                   }`}
                 >

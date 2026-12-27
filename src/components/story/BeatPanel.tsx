@@ -30,7 +30,7 @@ function Toggle({
           type="button"
           aria-pressed={value === id}
           onClick={() => onChange(id)}
-          className="min-h-11 cursor-pointer rounded-[13px_3px] px-5 text-sm font-medium text-ink-2 transition-colors hover:text-ink aria-pressed:bg-night aria-pressed:text-white"
+          className="min-h-11 cursor-pointer rounded-[13px_3px] px-5 text-sm font-medium text-ink-2 transition-colors hover:text-ink aria-pressed:bg-primary aria-pressed:text-white"
         >
           {label}
         </button>

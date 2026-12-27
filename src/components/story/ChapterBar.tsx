@@ -77,7 +77,7 @@ export default function ChapterBar({
             type="button"
             aria-label="Next step"
             onClick={() => onGo(step + 1)}
-            className={`${arrow} rounded-[16px_4px] bg-night text-white hover:rounded-[4px_16px] hover:bg-amethyst`}
+            className={`${arrow} rounded-[16px_4px] bg-primary text-white hover:rounded-[4px_16px] hover:bg-amethyst`}
           >
             <ChevronRight size={20} />
           </button>

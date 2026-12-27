@@ -45,15 +45,15 @@ export default function ChapterBar({
                     {steps.map((n) => (
                       <span
                         key={n}
-                        className="h-1 flex-1 overflow-hidden rounded-full bg-white/18 transition-colors group-hover:bg-white/35"
+                        className="h-1 flex-1 overflow-hidden rounded-full bg-steel/25 transition-colors group-hover:bg-steel/50"
                       >
                         <span
-                          className={`block h-full origin-left rounded-full transition-transform duration-500 ease-out ${n === step ? "bg-orchid" : "bg-white/70"} ${n <= step ? "scale-x-100" : "scale-x-0"}`}
+                          className={`block h-full origin-left rounded-full transition-transform duration-500 ease-out ${n === step ? "bg-ring" : "bg-amethyst"} ${n <= step ? "scale-x-100" : "scale-x-0"}`}
                         />
                       </span>
                     ))}
                   </span>
-                  <span className="mt-3 hidden gap-2 text-[13px] leading-snug font-medium text-white/70 transition-colors xl:text-sm group-hover:text-white group-aria-[current=step]:text-white lg:flex">
+                  <span className="mt-3 hidden gap-2 text-[13px] leading-snug font-medium text-ink-2 transition-colors xl:text-sm group-hover:text-ink group-aria-[current=step]:text-ink lg:flex">
                     <span className="tabular-nums">{c.number}</span>
                     <span>{c.title}</span>
                   </span>
@@ -69,7 +69,7 @@ export default function ChapterBar({
             aria-label="Previous step"
             disabled={step === 0}
             onClick={() => onGo(step - 1)}
-            className={`${arrow} rounded-[16px_4px] border border-white/30 text-white enabled:hover:rounded-[4px_16px] enabled:hover:border-white enabled:hover:bg-white/10`}
+            className={`${arrow} rounded-[16px_4px] border border-steel/60 bg-white text-ink enabled:hover:rounded-[4px_16px] enabled:hover:border-amethyst`}
           >
             <ChevronLeft size={20} />
           </button>
@@ -77,13 +77,13 @@ export default function ChapterBar({
             type="button"
             aria-label="Next step"
             onClick={() => onGo(step + 1)}
-            className={`${arrow} rounded-[16px_4px] bg-white text-night hover:rounded-[4px_16px] hover:bg-sky`}
+            className={`${arrow} rounded-[16px_4px] bg-night text-white hover:rounded-[4px_16px] hover:bg-amethyst`}
           >
             <ChevronRight size={20} />
           </button>
           <a
             href="#services"
-            className="ml-auto flex min-h-12 items-center px-2 text-sm font-medium whitespace-nowrap text-white/75 underline-offset-4 hover:text-white hover:underline lg:ml-2"
+            className="ml-auto flex min-h-12 items-center px-2 text-sm font-medium whitespace-nowrap text-ink-2 underline-offset-4 hover:text-ink hover:underline lg:ml-2"
           >
             Skip the story ↓
           </a>

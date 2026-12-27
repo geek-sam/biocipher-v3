@@ -13,7 +13,7 @@ const TeamSection = () => {
 
   return (
     <>
-      <section className="on-night under-sheet pt-28 text-white md:pt-40">
+      <section className="under-sheet pt-28 text-ink md:pt-40">
           <div className="shell">
             {/* Logo */}
             <div className="mb-5 flex items-center gap-2">
@@ -34,7 +34,7 @@ const TeamSection = () => {
             </Scan>
 
             {/* Team Grid */}
-            <div className="mt-12 grid grid-cols-1 gap-x-12 border-t border-white/15 md:mt-20 lg:grid-cols-2">
+            <div className="mt-12 grid grid-cols-1 gap-x-12 border-t border-[#d8d0e8] md:mt-20 lg:grid-cols-2">
               {/* Add type to the index value */}
               {teamMembers.map((member, index: number) => {
                 const isActive = activeIndex === index;
@@ -50,11 +50,11 @@ const TeamSection = () => {
                       setSelectedMember(member);
                     }}
                     aria-label={`View ${member.name}'s profile`}
-                    className="group relative flex min-w-0 cursor-pointer items-center gap-5 border-b border-white/15 py-5 text-left md:gap-7 md:py-6"
+                    className="group relative flex min-w-0 cursor-pointer items-center gap-5 border-b border-[#d8d0e8] py-5 text-left md:gap-7 md:py-6"
                     onMouseLeave={() => setActiveIndex(null)}
                   >
                     {/* Avatar */}
-                    <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[28px_6px] bg-white/15 transition-[border-radius] duration-500 group-hover:rounded-[6px_28px] group-focus-visible:rounded-[6px_28px] md:h-28 md:w-28">
+                    <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[28px_6px] bg-white transition-[border-radius] duration-500 group-hover:rounded-[6px_28px] group-focus-visible:rounded-[6px_28px] md:h-28 md:w-28">
                       <img
                         src={member.image}
                         alt=""
@@ -74,7 +74,7 @@ const TeamSection = () => {
                       </h3>
 
                       <p
-                        className="mt-1.5 text-[15px] text-white/75 md:text-base"
+                        className="mt-1.5 text-[15px] text-ink-2 md:text-base"
                       >
                         {member.role}
                       </p>
@@ -82,7 +82,7 @@ const TeamSection = () => {
 
                     {/* Number */}
                     <span
-                      className="hidden text-base text-white/70 tabular-nums sm:block"
+                      className="hidden text-base text-ink-2 tabular-nums sm:block"
                     >
                       {String(member.id).padStart(2, "0")}
                     </span>
@@ -92,7 +92,7 @@ const TeamSection = () => {
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[5px] transition-all duration-500 ${
                         isActive
                           ? "rotate-90 border-orchid bg-orchid text-night"
-                          : "border-white/25 text-white"
+                          : "border-[#cbbfe0] text-ink"
                       }`}
                     >
                       <svg
@@ -131,17 +131,17 @@ const TeamSection = () => {
                   we're hiring.
                 </h3>
 
-                <p className="lede mt-6 max-w-[24em] text-white/80">
+                <p className="lede mt-6 max-w-[24em] text-ink-2">
                   We're looking for highly ambitious and talented people to help
                   us drive real growth.
                 </p>
 
                 <a
                   href="mailto:careers@BioCipher.com"
-                  className="btn btn-light mt-8"
+                  className="btn btn-night mt-8"
                 >
                   Apply Now
-                  <span className="h-2 w-2 rounded-full bg-amethyst" />
+                  <span className="h-2 w-2 rounded-full bg-sky" />
                 </a>
               </div>
             </div>

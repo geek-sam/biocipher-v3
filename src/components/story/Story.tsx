@@ -96,16 +96,16 @@ function PinnedStory() {
         />
       ))}
 
-      <div className="on-night sticky top-0 h-svh overflow-hidden bg-[#0e0a24] text-white">
+      <div className="sticky top-0 h-svh overflow-hidden bg-[#f5f9fd] text-ink">
         <Suspense fallback={null}>
           <LabStage
             state={stage}
             className="absolute inset-0 cursor-grab touch-pan-y select-none"
           />
         </Suspense>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#0e0a24] from-50% to-transparent max-lg:[@media(max-height:720px)]:h-[72%] max-lg:[@media(max-height:720px)]:from-75% lg:h-44 lg:from-30%" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#f5f9fd] from-50% to-transparent max-lg:[@media(max-height:720px)]:h-[72%] max-lg:[@media(max-height:720px)]:from-75% lg:h-44 lg:from-30%" />
 
-        <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-[#0e0a24]/80 to-transparent lg:block" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-[#f5f9fd]/85 to-transparent lg:block" />
 
         {BEATS.map((beat, i) => (
           <div
@@ -173,7 +173,7 @@ export default function Story() {
   const reduced = useReducedMotion();
   if (!reduced) return <PinnedStory />;
   return (
-    <div id="story" className="on-night bg-[#0e0a24] pt-10 pb-40 text-white">
+    <div id="story" className="bg-[#f5f9fd] pt-10 pb-40 text-ink">
       {CHAPTERS.map((c, i) => (
         <StillChapter key={c.id} index={i} />
       ))}

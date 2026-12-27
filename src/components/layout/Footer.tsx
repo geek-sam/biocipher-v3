@@ -64,9 +64,9 @@ const Footer = () => {
   return (
     <footer
       ref={sectionRef}
-      className="on-night relative w-full overflow-hidden bg-night text-white"
+      className="relative w-full overflow-hidden bg-mist text-ink"
     >
-      <div className="shell grid grid-cols-1 gap-16 border-t border-white/15 pt-16 pb-20 md:pt-24 lg:grid-cols-[1.35fr_1fr] lg:gap-24">
+      <div className="shell grid grid-cols-1 gap-16 border-t border-line pt-16 pb-20 md:pt-24 lg:grid-cols-[1.35fr_1fr] lg:gap-24">
         {/* LEFT COLUMN */}
         <div className="flex flex-col">
           {/* Main Message */}
@@ -84,7 +84,7 @@ const Footer = () => {
             />
             <div>
               <p className="text-base font-semibold">Koraline Spencer</p>
-              <p className="text-sm text-white/75">Founder & CEO</p>
+              <p className="text-sm text-ink-2">Founder & CEO</p>
             </div>
           </div>
 
@@ -92,7 +92,7 @@ const Footer = () => {
           <div className="mt-10">
             <a
               href="tel:+15108956500"
-              className="text-base text-white/80 transition-colors hover:text-white"
+              className="text-base text-ink-2 transition-colors hover:text-ink"
             >
               (510) 895-6500
             </a>
@@ -100,9 +100,9 @@ const Footer = () => {
             <button
               onClick={copyEmail}
               type="button"
-              className="title mt-2 flex cursor-pointer items-center gap-3 text-xl transition-colors hover:text-sky sm:text-2xl"
+              className="title mt-2 flex cursor-pointer items-center gap-3 text-xl transition-colors hover:text-azure sm:text-2xl"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-[12px_3px] bg-white/14">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[12px_3px] bg-white">
                 <svg
                   viewBox="0 0 24 24"
                   className="h-4 w-4"
@@ -129,7 +129,7 @@ const Footer = () => {
               BioCipher<span className="align-top text-[9px]">™</span>
             </span>
           </a>
-          <p className="mt-3 text-[15px] leading-relaxed text-white/75">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
             2847 Mission Street
             <br />
             San Francisco, CA 94110
@@ -143,7 +143,7 @@ const Footer = () => {
 
           <form
             onSubmit={handleSubscribe}
-            className="mt-5 flex max-w-[480px] items-center gap-3 border-b border-white/35 pb-3 transition-colors focus-within:border-sky"
+            className="mt-5 flex max-w-[480px] items-center gap-3 border-b border-ink/35 pb-3 transition-colors focus-within:border-azure"
           >
             <input
               type="email"
@@ -155,15 +155,15 @@ const Footer = () => {
               }}
               placeholder="Email"
               aria-label="Email address"
-              className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-white/60"
+              className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-2"
             />
-            <button type="submit" className="btn btn-light shrink-0">
+            <button type="submit" className="btn btn-night shrink-0">
               {subscribed ? "Subscribed" : "Subscribe"}
-              <span className="h-2 w-2 rounded-full bg-amethyst" />
+              <span className="h-2 w-2 rounded-full bg-sky" />
             </button>
           </form>
 
-          <p className="mt-4 text-sm text-white/75">
+          <p className="mt-4 text-sm text-ink-2">
             By subscribing, you agree to our{" "}
             <a href="/privacy-policy" className="underline underline-offset-4">
               privacy policy.
@@ -173,13 +173,13 @@ const Footer = () => {
 
         {/* LINKS */}
         <div>
-          <p className="mb-4 text-sm text-white/70">Navigation</p>
+          <p className="mb-4 text-sm text-ink-2">Navigation</p>
           <nav className="flex flex-wrap gap-x-7 gap-y-1">
             {navigation.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="title py-1.5 text-lg transition-colors hover:text-sky md:text-xl"
+                className="title py-1.5 text-lg transition-colors hover:text-azure md:text-xl"
               >
                 {link.label}
               </a>
@@ -190,7 +190,7 @@ const Footer = () => {
         <div className="flex flex-wrap gap-x-14 gap-y-10">
           {/* Socials */}
           <div>
-            <p className="mb-4 text-sm text-white/70">Socials</p>
+            <p className="mb-4 text-sm text-ink-2">Socials</p>
             <div className="flex gap-2">
               {socialLinks.map((social) => (
                 <a
@@ -199,7 +199,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="flex h-12 w-12 items-center justify-center rounded-[16px_4px] bg-white/12 text-lg font-semibold transition-[border-radius,background-color,color] duration-500 hover:rounded-[4px_16px] hover:bg-white hover:text-night"
+                  className="flex h-12 w-12 items-center justify-center rounded-[16px_4px] bg-white text-lg font-semibold transition-[border-radius,background-color,color] duration-500 hover:rounded-[4px_16px] hover:bg-amethyst hover:text-white"
                 >
                   {social.label}
                 </a>
@@ -209,7 +209,7 @@ const Footer = () => {
 
           {/* Legal */}
           <div>
-            <p className="mb-4 text-sm text-white/70">Legal</p>
+            <p className="mb-4 text-sm text-ink-2">Legal</p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium">
               <a href="/privacy-policy" className="py-1.5 hover:underline">
                 Privacy Policy
@@ -222,7 +222,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <p className="shell pb-6 text-sm text-white/70">
+      <p className="shell pb-6 text-sm text-ink-2">
         © 2026 BioCipher All rights reserved.
       </p>
 

@@ -17,7 +17,7 @@ const CaseStudyHero = () => {
           Case studies.
         </Scan>
 
-        <p className="lede mt-7 max-w-[26em] text-white/85">
+        <p className="lede mt-7 max-w-[26em] text-ink-2">
           The work speaks for itself. Here's
           <br className="hidden sm:block" /> what growth looks like in practice.
         </p>
@@ -81,11 +81,11 @@ const CaseStudyHero = () => {
               </div>
 
               {/* Statistics */}
-              <div className="petal-flip grid grid-cols-2 overflow-hidden bg-night text-white">
+              <div className="petal-flip grid grid-cols-2 overflow-hidden bg-[#e6e0f2] text-ink">
                 {/* Stat 1 */}
-                <div className="flex min-h-[250px] flex-col justify-between border-r border-white/15 p-6 md:p-10">
+                <div className="flex min-h-[250px] flex-col justify-between border-r border-ink/12 p-6 md:p-10">
                   <div className="flex">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-[16px_4px] bg-white/14">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-[16px_4px] bg-white">
                       <ExternalLink size={17} />
                     </div>
                   </div>
@@ -95,12 +95,12 @@ const CaseStudyHero = () => {
                       <span className="font-title text-[clamp(3.25rem,6vw,6rem)] leading-none font-semibold tracking-[-0.06em] [font-stretch:112%]">
                         47
                       </span>
-                      <span className="mt-1 text-2xl font-semibold text-sky md:text-4xl">
+                      <span className="mt-1 text-2xl font-semibold text-amethyst md:text-4xl">
                         %
                       </span>
                     </div>
 
-                    <p className="mt-4 text-base leading-snug text-white/80">
+                    <p className="mt-4 text-base leading-snug text-ink-2">
                       Revenue growth in 6 months
                     </p>
                   </div>
@@ -109,7 +109,7 @@ const CaseStudyHero = () => {
                 {/* Stat 2 */}
                 <div className="flex min-h-[250px] flex-col justify-between p-6 md:p-10">
                   <div className="flex">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-[16px_4px] bg-white/14">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-[16px_4px] bg-white">
                       <Camera size={17} />
                     </div>
                   </div>
@@ -119,12 +119,12 @@ const CaseStudyHero = () => {
                       <span className="font-title text-[clamp(3.25rem,6vw,6rem)] leading-none font-semibold tracking-[-0.06em] [font-stretch:112%]">
                         2.4
                       </span>
-                      <span className="mt-1 text-2xl font-semibold text-sky md:text-4xl">
+                      <span className="mt-1 text-2xl font-semibold text-amethyst md:text-4xl">
                         x
                       </span>
                     </div>
 
-                    <p className="mt-4 text-base leading-snug text-white/80">
+                    <p className="mt-4 text-base leading-snug text-ink-2">
                       Pipeline velocity increase
                     </p>
                   </div>
@@ -192,19 +192,19 @@ const CaseStudyHero = () => {
               </div>
 
               {/* Project Hero Image */}
-              <div className="petal group relative h-[320px] overflow-hidden bg-night sm:h-[420px] lg:flex-1">
+              <div className="petal group relative h-[320px] overflow-hidden bg-mist sm:h-[420px] lg:flex-1">
                 <img
                   src="/team-hiring.png"
                   alt="Sitemark campaign visual"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
 
-                {/* Dark Overlay */}
-                <div className="absolute inset-0 bg-night/45" />
+                {/* Light Overlay */}
+                <div className="absolute inset-0 bg-[radial-gradient(56%_34%_at_50%_50%,rgb(255_255_255/0.92)_20%,rgb(255_255_255/0.55)_55%,transparent)]" />
 
                 {/* Brand Logo */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="flex items-center gap-2 text-white">
+                  <div className="flex items-center gap-2 text-ink">
                     <span className="text-5xl font-bold">✳</span>
                     <span className="title text-4xl">
                       Sitemark

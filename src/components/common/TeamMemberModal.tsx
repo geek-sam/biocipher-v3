@@ -60,7 +60,7 @@ const TeamMemberModal = ({ member, onClose }: TeamMemberModalProps) => {
 
   return (
     <div
-      className="team-modal-backdrop fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-night/85 p-4 backdrop-blur-[12px] md:p-8"
+      className="team-modal-backdrop fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[#dbe5f1]/85 p-4 backdrop-blur-[12px] md:p-8"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}

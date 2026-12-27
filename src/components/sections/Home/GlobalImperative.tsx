@@ -26,7 +26,7 @@ export const imperatives: Imperative[] = [
     title: "Annual Deaths Directly Attributable to Bacterial AMR",
     description:
       "Global Research on Antimicrobial Resistance (GRAM) documented 1.27 million deaths directly attributable to bacterial AMR in 2019, with 4.95 million associated deaths worldwide.",
-    image: "/banners/amr-deaths.jpg",
+    image: "/images/amr-deaths.png",
     imageAlt: "Drug-resistant bacteria",
   },
   {
@@ -35,7 +35,7 @@ export const imperatives: Imperative[] = [
     title: "Conventional Lab-to-Clinic Intelligence Lag",
     description:
       "Fragmented laboratory systems and slow phenotypic workflows force prolonged broad-spectrum empirical therapy, accelerating resistance selection in critical care.",
-    image: "/banners/lab-lag.jpg",
+    image: "/images/lab-lag.png",
     imageAlt: "Clinical microbiology laboratory",
   },
   {
@@ -44,7 +44,7 @@ export const imperatives: Imperative[] = [
     title: "Disconnected Genomics, Clinical & Therapeutic Pipelines",
     description:
       "Genomic sequencing, hospital stewardship, regional surveillance, and antimicrobial R&D operate in isolated silos—preventing compounding biological intelligence.",
-    image: "/banners/siloed-data.jpg",
+    image: "/images/siloed-data.png",
     imageAlt: "Disconnected data systems",
   },
 ];

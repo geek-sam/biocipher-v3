@@ -26,7 +26,7 @@ const ContactPage: React.FC = () => {
             Contact.
           </Scan>
 
-          <p className="lede mt-7 max-w-[26em] text-white/85">
+          <p className="lede mt-7 max-w-[26em] text-ink-2">
             Book a 30-minute call or send us a
             <br className="hidden sm:block" />{" "}
             message. We respond within 24 hours.
@@ -36,14 +36,14 @@ const ContactPage: React.FC = () => {
           <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 md:mt-20 md:grid-cols-[1.8fr_1fr_1fr]">
             {/* Email */}
             <div className="flex flex-col sm:col-span-2 md:col-span-1">
-              <span className="text-base text-white/80">(510) 895-6500</span>
+              <span className="text-base text-ink-2">(510) 895-6500</span>
 
               <button
                 onClick={copyEmail}
                 className="group mt-2 flex w-fit cursor-pointer items-center gap-3 text-left"
                 aria-label="Copy hello@BioCipher.com"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-[14px_4px] bg-white text-night transition-[border-radius] duration-500 group-hover:rounded-[4px_14px]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-[14px_4px] bg-[#e6e2f3] text-night transition-[border-radius] duration-500 group-hover:rounded-[4px_14px]">
                   {copied ? <Check size={19} /> : <Copy size={18} />}
                 </span>
 
@@ -55,7 +55,7 @@ const ContactPage: React.FC = () => {
 
             {/* Address */}
             <div>
-              <h3 className="text-base text-white/80">Address</h3>
+              <h3 className="text-base text-ink-2">Address</h3>
               <address className="mt-2 text-lg leading-normal not-italic">
                 2847 Mission Street
                 <br />
@@ -65,7 +65,7 @@ const ContactPage: React.FC = () => {
 
             {/* Office Hours */}
             <div>
-              <h3 className="text-base text-white/80">Office Hours</h3>
+              <h3 className="text-base text-ink-2">Office Hours</h3>
               <p className="mt-2 text-lg leading-normal">
                 Monday to Friday:
                 <br />

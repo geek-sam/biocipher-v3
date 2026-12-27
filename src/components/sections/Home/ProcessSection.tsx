@@ -1,5 +1,6 @@
 import { useState } from "react";
 import OperatingBenefits from "./OperatingBenefits";
+import StageStrand from "./StageStrand";
 import { Scan } from "../../common/Reveal";
 
 interface Process {
@@ -68,38 +69,13 @@ const processes: Process[] = [
   },
 ];
 
-/** Two strands crossing six times; the crossing for this stage is lit. */
-function StageStrand({ active }: { active: number }) {
-  const wave = (phase: number) =>
-    Array.from({ length: 97 }, (_, i) => {
-      const x = (i / 96) * 600;
-      const y = 60 + Math.sin((x / 100) * Math.PI + phase) * 38;
-      return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
-    }).join("");
-  return (
-    <svg
-      viewBox="-10 0 620 120"
-      aria-hidden="true"
-      className="absolute top-[17%] right-0 left-0 w-full px-10 lg:px-14"
-      fill="none"
-    >
-      <path d={wave(Math.PI / 2)} stroke="#95d4f6" strokeOpacity="0.55" strokeWidth="2.5" />
-      <path d={wave(-Math.PI / 2)} stroke="#cda3d8" strokeOpacity="0.55" strokeWidth="2.5" />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <circle
-          key={i}
-          cx={50 + i * 100}
-          cy={60}
-          r={i === active ? 15 : 6}
-          fill={i === active ? "#fff" : i < active ? "#95d4f6" : "#574a8e"}
-        />
-      ))}
-    </svg>
-  );
-}
-
 const ProcessSection = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  // "from" is the stage the marker sets out from when a card opens
+  const [{ activeIndex, from }, setOpen] = useState({ activeIndex: 0, from: -1 });
+  const setActiveIndex = (index: number) =>
+    setOpen((open) =>
+      open.activeIndex === index ? open : { activeIndex: index, from: open.activeIndex },
+    );
   const [mobileIndex, setMobileIndex] = useState(0);
 
   return (
@@ -121,7 +97,7 @@ const ProcessSection = () => {
         </div>
 
         {/* DESKTOP INTERACTIVE CARDS */}
-        <div className="on-night mt-16 hidden h-[clamp(420px,56vh,560px)] w-full gap-2 md:flex lg:mt-20">
+        <div className="mt-16 hidden h-[clamp(420px,56vh,560px)] w-full gap-2 md:flex lg:mt-20">
           {processes.map((process, index) => {
             const isActive = activeIndex === index;
 
@@ -136,7 +112,7 @@ const ProcessSection = () => {
                 data-active={isActive}
                 className={`stage relative min-w-0 cursor-pointer overflow-hidden ${
                   isActive
-                    ? "petal bg-night text-white"
+                    ? "petal bg-paper text-ink shadow-[0_24px_60px_-38px_rgb(33_26_66/0.5)]"
                     : "rounded-[28px_6px] bg-[#dbe5f1] text-ink hover:bg-[#c3cfe2]"
                 }`}
               >
@@ -159,23 +135,23 @@ const ProcessSection = () => {
                     isActive ? "opacity-100 delay-300" : "opacity-0"
                   }`}
                 >
-                  <StageStrand active={index} />
+                  <StageStrand stage={index} from={isActive ? from : index} running={isActive} />
                   <div className="absolute inset-0 flex flex-col p-10 pl-12 lg:p-14">
-                    <span className="text-lg font-medium text-sky">
+                    <span className="text-lg font-medium text-azure">
                       {isActive ? process.phase : ""}
                     </span>
                     <div className="mt-auto">
                       <h3 className="title text-[clamp(1.75rem,2.7vw,2.75rem)] !tracking-[-0.035em]">
                         {process.title}
                       </h3>
-                      <p className="mt-4 max-w-[34em] text-base leading-relaxed text-white/80 md:text-[17px]">
+                      <p className="mt-4 max-w-[34em] text-base leading-relaxed text-ink-2 md:text-[17px]">
                         {process.description}
                       </p>
                       <div className="mt-6 flex flex-wrap gap-2">
                         {process.points.map((point) => (
                           <span
                             key={point}
-                            className="rounded-[12px_3px] bg-white/12 px-4 py-2 text-sm font-medium text-white"
+                            className="rounded-[12px_3px] bg-mist px-4 py-2 text-sm font-medium text-ink"
                           >
                             {point}
                           </span>
@@ -212,18 +188,18 @@ const ProcessSection = () => {
             {processes.map((process, index) => (
               <article
                 key={process.number}
-                className="process-mobile-card petal relative flex min-h-[460px] w-[88%] shrink-0 snap-start flex-col overflow-hidden bg-night p-7 pt-9 pl-9 text-white"
+                className="process-mobile-card petal relative flex min-h-[460px] w-[88%] shrink-0 snap-start flex-col overflow-hidden bg-paper p-7 pt-9 pl-9 text-ink"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-medium text-sky">{process.phase}</span>
+                  <span className="text-base font-medium text-azure">{process.phase}</span>
 
                   <div className="flex gap-1.5">
                     {[1, 2, 3, 4, 5, 6].map((dot) => (
                       <span
                         key={dot}
                         className={`h-2 w-2 rounded-full ${
-                          dot === index + 1 ? "bg-orchid" : "bg-white/25"
+                          dot === index + 1 ? "bg-ring" : "bg-line"
                         }`}
                       />
                     ))}
@@ -233,14 +209,14 @@ const ProcessSection = () => {
                 {/* Content */}
                 <div className="mt-auto">
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="text-2xl text-white/80">
+                    <span className="text-2xl text-ink-2">
                       {process.icon}
                     </span>
 
                     <h3 className="title text-2xl">{process.title}</h3>
                   </div>
 
-                  <p className="text-base leading-relaxed text-white/80">
+                  <p className="text-base leading-relaxed text-ink-2">
                     {process.description}
                   </p>
 
@@ -248,7 +224,7 @@ const ProcessSection = () => {
                     {process.points.map((point) => (
                       <span
                         key={point}
-                        className="rounded-[12px_3px] bg-white/12 px-3.5 py-2 text-sm font-medium text-white"
+                        className="rounded-[12px_3px] bg-mist px-3.5 py-2 text-sm font-medium text-ink"
                       >
                         {point}
                       </span>

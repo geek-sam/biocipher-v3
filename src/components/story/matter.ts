@@ -167,16 +167,16 @@ export const atomMaterial = (glow = 1) =>
         float graze = pow(1.0 - max(0.0, n.z), 2.5);
         float back = graze * max(0.0, dot(n, normalize(vec3(0.75, 0.45, -0.4))) + 0.25);
         float ao = vAo * vAo;
-        vec3 col = vTint * (0.05 + key * key * 1.5 + fill * 0.16) * ao;
+        vec3 col = vTint * (0.2 + key * key * 1.55 + fill * 0.3) * mix(vec3(0.34, 0.3, 0.52), vec3(1.0), ao);
         // light leaking through thin parts
         col += vTint * vTint * vec3(1.15, 0.85, 1.1) * graze * 0.26 * vAo;
-        col += vec3(0.36, 0.68, 0.95) * back * 0.7 * vAo;
+        col += vec3(0.36, 0.68, 0.95) * back * 0.45 * vAo;
         vec3 h = normalize(vec3(-0.55, 0.65, 0.5) + vec3(0.0, 0.0, 1.0));
         col += vec3(0.75, 0.86, 1.0) * pow(max(0.0, dot(mix(fine, n, 0.4), h)), 26.0) * 0.05 * ao;
         col += vTint * vGlow * uGlow * (0.5 + 0.7 * nz);
         // the medium swallows distance
         float far = smoothstep(0.4, 4.5, -vZ - uFocus);
-        col = mix(col, vec3(0.022, 0.018, 0.062), far * 0.88);
+        col = mix(col, vec3(0.62, 0.84, 1.35), far * 0.6);
         gl_FragColor = vec4(col, edge);
       }`,
   });

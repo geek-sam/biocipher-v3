@@ -144,11 +144,11 @@ const ContactSection: React.FC = () => {
 
   return (
     <section
-      className="sheet sheet-flip on-night overflow-hidden bg-night text-white"
+      className="sheet sheet-flip overflow-hidden bg-paper text-ink"
     >
         {/* Background */}
-        <div className="absolute inset-0 bg-[url('/hero-flower-night.jpg')] bg-cover bg-[36%_50%] opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-night/70 via-night/35 to-night" />
+        <div className="absolute inset-0 bg-[url('/hero-flower-light.jpg')] bg-cover bg-[36%_50%]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/45 to-mist" />
 
         {/* Main Content */}
         <div className="shell relative z-10 grid grid-cols-1 gap-14 pt-28 pb-24 md:pt-40 md:pb-32 lg:grid-cols-[1fr_1fr] lg:gap-20">
@@ -173,7 +173,7 @@ const ContactSection: React.FC = () => {
                       key={feature.label}
                       className="flex items-center gap-3"
                     >
-                      <span className="flex h-11 w-11 items-center justify-center rounded-[14px_4px] bg-white text-amethyst">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-[14px_4px] bg-amethyst text-white">
                         <Icon size={20} strokeWidth={2} />
                       </span>
 
@@ -192,7 +192,7 @@ const ContactSection: React.FC = () => {
                 {[1, 2, 3, 4, 5].map((dot) => (
                   <span
                     key={dot}
-                    className="h-2 w-2 rounded-full bg-sky"
+                    className="h-2 w-2 rounded-full bg-amethyst"
                   />
                 ))}
               </div>
@@ -211,7 +211,7 @@ const ContactSection: React.FC = () => {
 
                 <div>
                   <p className="text-base font-semibold">Jennifer Holland</p>
-                  <p className="text-sm text-white/80">CEO, Elevance</p>
+                  <p className="text-sm text-ink-2">CEO, Elevance</p>
                 </div>
               </div>
             </div>
@@ -222,7 +222,7 @@ const ContactSection: React.FC = () => {
             {/* Contact Form */}
             <form
               onSubmit={handleSubmit}
-              className="petal w-full overflow-hidden bg-night/65 text-white backdrop-blur-2xl"
+              className="petal w-full overflow-hidden bg-white/85 text-ink shadow-[0_30px_80px_-40px_rgb(33_26_66/0.45)] backdrop-blur-2xl"
             >
               {/* Form Body */}
               <div className="p-7 pt-12 sm:p-12">
@@ -247,7 +247,7 @@ const ContactSection: React.FC = () => {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-1 block text-[15px] font-medium text-white/85"
+                      className="mb-1 block text-[15px] font-medium text-ink-2"
                     >
                       Name
                     </label>
@@ -268,7 +268,7 @@ const ContactSection: React.FC = () => {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="mb-1 block text-[15px] font-medium text-white/85"
+                      className="mb-1 block text-[15px] font-medium text-ink-2"
                     >
                       Email
                     </label>
@@ -289,7 +289,7 @@ const ContactSection: React.FC = () => {
 
                 {/* Services */}
                 <div className="mt-9">
-                  <label className="mb-3 block text-[15px] font-medium text-white/85">
+                  <label className="mb-3 block text-[15px] font-medium text-ink-2">
                     What services are you interested in?
                   </label>
 
@@ -305,13 +305,13 @@ const ContactSection: React.FC = () => {
                           aria-pressed={active}
                           className={`flex min-h-11 cursor-pointer items-center gap-2.5 px-4 text-sm font-medium transition-[border-radius,background-color,color] duration-500 ${
                             active
-                              ? "rounded-[18px_4px] bg-white text-night"
-                              : "rounded-[4px_18px] bg-white/12 text-white hover:bg-white/22"
+                              ? "rounded-[18px_4px] bg-amethyst text-white"
+                              : "rounded-[4px_18px] bg-[#e4edf7] text-ink hover:bg-[#d5e3f2]"
                           }`}
                         >
                           <span
                             className={`h-3 w-3 rounded-full border-[3px] ${
-                              active ? "border-amethyst" : "border-white/50"
+                              active ? "border-sky" : "border-steel"
                             }`}
                           />
                           {service}
@@ -323,7 +323,7 @@ const ContactSection: React.FC = () => {
 
                 {/* Revenue */}
                 <div className="mt-8">
-                  <label className="mb-3 block text-[15px] font-medium text-white/85">
+                  <label className="mb-3 block text-[15px] font-medium text-ink-2">
                     Annual revenue
                   </label>
 
@@ -339,13 +339,13 @@ const ContactSection: React.FC = () => {
                           aria-pressed={active}
                           className={`flex min-h-11 cursor-pointer items-center gap-2.5 px-4 text-sm font-medium transition-[border-radius,background-color,color] duration-500 ${
                             active
-                              ? "rounded-[18px_4px] bg-white text-night"
-                              : "rounded-[4px_18px] bg-white/12 text-white hover:bg-white/22"
+                              ? "rounded-[18px_4px] bg-amethyst text-white"
+                              : "rounded-[4px_18px] bg-[#e4edf7] text-ink hover:bg-[#d5e3f2]"
                           }`}
                         >
                           <span
                             className={`h-3 w-3 rounded-full border-[3px] ${
-                              active ? "border-amethyst" : "border-white/50"
+                              active ? "border-sky" : "border-steel"
                             }`}
                           />
                           {revenue}
@@ -359,7 +359,7 @@ const ContactSection: React.FC = () => {
                 <div className="mt-8">
                   <label
                     htmlFor="contact-challenge"
-                    className="mb-1 block text-[15px] font-medium text-white/85"
+                    className="mb-1 block text-[15px] font-medium text-ink-2"
                   >
                     Biggest growth challenge?
                   </label>
@@ -376,14 +376,14 @@ const ContactSection: React.FC = () => {
                 </div>
 
                 {/* Terms */}
-                <label className="mt-7 flex cursor-pointer items-center gap-3 text-sm text-white/85">
+                <label className="mt-7 flex cursor-pointer items-center gap-3 text-sm text-ink-2">
                   <input
                     type="checkbox"
                     name="terms"
                     checked={formData.terms}
                     onChange={handleChange}
                     required
-                    className="h-5 w-5 shrink-0 accent-[#cda3d8]"
+                    className="h-5 w-5 shrink-0 accent-[#574a8e]"
                   />
                   By submitting, you agree to our terms of service.
                 </label>
@@ -412,15 +412,15 @@ const ContactSection: React.FC = () => {
               </div>
 
               {/* Form Footer */}
-              <div className="flex items-center justify-between gap-4 border-t border-white/15 px-7 py-6 sm:px-12">
-                <p className="max-w-[230px] text-sm leading-snug text-white/80">
+              <div className="flex items-center justify-between gap-4 border-t border-line px-7 py-6 sm:px-12">
+                <p className="max-w-[230px] text-sm leading-snug text-ink-2">
                   We'll reach out within 24 hours to schedule your call.
                 </p>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn btn-light shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn btn-night shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <>
@@ -430,7 +430,7 @@ const ContactSection: React.FC = () => {
                   ) : (
                     <>
                       Book a call
-                      <span className="h-2 w-2 rounded-full bg-amethyst" />
+                      <span className="h-2 w-2 rounded-full bg-sky" />
                     </>
                   )}
                 </button>
@@ -444,7 +444,7 @@ const ContactSection: React.FC = () => {
                   40+
                 </span>
 
-                <span className="text-[15px] leading-snug text-white/85">
+                <span className="text-[15px] leading-snug text-ink-2">
                   Long-term
                   <br />
                   partnerships.
@@ -456,7 +456,7 @@ const ContactSection: React.FC = () => {
                   99%
                 </span>
 
-                <span className="text-[15px] leading-snug text-white/85">
+                <span className="text-[15px] leading-snug text-ink-2">
                   Satisfaction
                   <br />
                   Rate.

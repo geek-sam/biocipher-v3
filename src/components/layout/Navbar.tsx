@@ -13,7 +13,7 @@ const Navbar: React.FC = () => {
   const { pathname } = useLocation();
 
   return (
-    <header className="on-night pointer-events-none fixed inset-x-0 top-0 z-[90] pt-4 md:pt-6">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-[90] pt-4 md:pt-6">
       <div className="shell flex items-center justify-between gap-2">
         {/* Logo */}
         <a
@@ -29,20 +29,20 @@ const Navbar: React.FC = () => {
 
         <div className="pointer-events-auto flex items-center gap-2">
           {/* Desktop Navigation */}
-          <nav className="hidden h-14 items-center gap-1 rounded-[22px_5px] bg-night/90 px-2 text-white shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)] backdrop-blur-xl md:flex">
+          <nav className="hidden h-14 items-center gap-1 rounded-[22px_5px] bg-white/90 px-2 text-ink shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)] backdrop-blur-xl md:flex">
             {links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className="rounded-[14px_4px] px-2 py-2.5 text-sm whitespace-nowrap lg:px-4 lg:text-[15px] transition-colors hover:bg-white/12 aria-[current=page]:bg-white/16"
+                className="rounded-[14px_4px] px-2 py-2.5 text-sm whitespace-nowrap lg:px-4 lg:text-[15px] transition-colors hover:bg-mist aria-[current=page]:bg-[#e6e2f3]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <a href="/contact" className="btn btn-light hidden h-14 !px-2 !pl-5 whitespace-nowrap shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)] sm:inline-flex">
+          <a href="/contact" className="btn btn-night hidden h-14 !px-2 !pl-5 whitespace-nowrap shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)] sm:inline-flex">
             Book a call
             <img
               src="/team/koraline.png"
@@ -57,7 +57,7 @@ const Navbar: React.FC = () => {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
-            className="flex h-14 w-14 items-center justify-center rounded-[22px_5px] bg-night/80 text-xl text-white backdrop-blur-xl md:hidden"
+            className="flex h-14 w-14 items-center justify-center rounded-[22px_5px] bg-white/90 text-xl text-ink shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)] backdrop-blur-xl md:hidden"
           >
             {menuOpen ? "×" : "☰"}
           </button>
@@ -67,7 +67,7 @@ const Navbar: React.FC = () => {
       {/* Mobile Menu */}
       <div
         inert={!menuOpen}
-        className={`shell mt-2 bg-night p-7 text-white shadow-2xl transition-[clip-path,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] petal-flip md:hidden ${
+        className={`shell mt-2 bg-white p-7 text-ink shadow-2xl transition-[clip-path,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] petal-flip md:hidden ${
           menuOpen
             ? "pointer-events-auto opacity-100 [clip-path:inset(0_0_0_0)]"
             : "pointer-events-none opacity-0 [clip-path:inset(0_0_100%_0)]"
@@ -79,7 +79,7 @@ const Navbar: React.FC = () => {
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="title border-b border-white/15 py-4 text-2xl"
+              className="title border-b border-line py-4 text-2xl"
             >
               {link.label}
             </a>
@@ -89,7 +89,7 @@ const Navbar: React.FC = () => {
         <a
           href="/contact"
           onClick={() => setMenuOpen(false)}
-          className="btn btn-light mt-7 w-full"
+          className="btn btn-night mt-7 w-full"
         >
           Book a call →
         </a>

@@ -47,21 +47,21 @@ const ValuesSection = () => {
             return (
               <div
                 key={value.title}
-                className={`group flex min-h-[260px] flex-col justify-between p-8 text-white transition-[background-color,border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:min-h-[340px] ${
+                className={`group flex min-h-[260px] flex-col justify-between p-8 text-ink transition-[background-color,border-radius] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:min-h-[340px] ${
                   index % 2
-                    ? "petal-flip bg-amethyst hover:rounded-[var(--petal)_8px]"
-                    : "petal bg-night hover:rounded-[8px_var(--petal)]"
+                    ? "petal-flip bg-[#e6e0f2] hover:rounded-[var(--petal)_8px]"
+                    : "petal bg-[#d9ecf9] hover:rounded-[8px_var(--petal)]"
                 }`}
               >
                 <Icon
                   size={40}
                   strokeWidth={1.4}
-                  className={`text-sky ${index % 2 ? "" : "ml-4"}`}
+                  className={`text-amethyst ${index % 2 ? "" : "ml-4"}`}
                 />
 
                 <div>
                   <h3 className="title text-[22px]">{value.title}</h3>
-                  <p className="mt-3 text-base leading-relaxed text-white/85">
+                  <p className="mt-3 text-base leading-relaxed text-ink-2">
                     {value.description}
                   </p>
                 </div>

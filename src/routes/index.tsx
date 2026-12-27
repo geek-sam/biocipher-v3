@@ -15,7 +15,7 @@ const HomePage: React.FC = () => {
         <ServicesSection />
         <ProcessSection />
       </div>
-      <div className="sheet sheet-flip bg-night">
+      <div className="sheet sheet-flip bg-[#f4f1fa]">
         <ValueArchitecture />
       </div>
       <div className="sheet bg-mist">

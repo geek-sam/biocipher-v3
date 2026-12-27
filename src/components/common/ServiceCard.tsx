@@ -41,20 +41,20 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
 
       {/* RIGHT IMAGE */}
       <div className="p-3 pt-0 lg:pt-3 lg:pl-0">
-        <div className="petal on-night group relative h-full min-h-[440px] overflow-hidden bg-night lg:min-h-0">
+        <div className="petal group relative h-full min-h-[440px] overflow-hidden bg-mist lg:min-h-0">
           <img
             src={service.image}
             alt={service.category}
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white from-25% via-white/80 via-50% to-transparent to-80%" />
 
           {/* Testimonial */}
-          <div className="absolute inset-x-0 bottom-0 p-7 text-white md:p-9">
+          <div className="absolute inset-x-0 bottom-0 p-7 text-ink md:p-9">
             <div className="mb-4 flex gap-1.5">
               {[1, 2, 3, 4, 5].map((dot) => (
-                <span key={dot} className="h-2 w-2 rounded-full bg-sky" />
+                <span key={dot} className="h-2 w-2 rounded-full bg-amethyst" />
               ))}
             </div>
             <p className="max-w-[27em] text-[17px] leading-[1.45] font-medium text-pretty md:text-lg">
@@ -69,7 +69,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
               />
               <div>
                 <p className="text-[15px] font-semibold">{service.author}</p>
-                <p className="text-sm text-white/80">{service.role}</p>
+                <p className="text-sm text-ink-2">{service.role}</p>
               </div>
             </div>
           </div>

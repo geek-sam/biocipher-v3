@@ -13,7 +13,7 @@ const AboutPage: React.FC = () => {
         <FounderSection />
         <ValuesSection />
       </div>
-      <div className="sheet sheet-flip bg-night">
+      <div className="sheet sheet-flip bg-[#f4f1fa]">
         <TeamSection />
       </div>
       <div className="sheet bg-mist">

@@ -2,10 +2,10 @@ import React from "react";
 
 const AboutHero: React.FC = () => {
   return (
-    <section className="on-night relative flex min-h-[max(100svh,680px)] w-full flex-col justify-end overflow-hidden bg-night text-white">
+    <section className="relative flex min-h-[max(100svh,680px)] w-full flex-col justify-end overflow-hidden bg-paper text-ink">
       {/* Background Image */}
-      <div className="absolute inset-0 bg-[url('/hero-flower-night.jpg')] bg-cover bg-[40%_50%] md:left-[22%] md:[mask-image:linear-gradient(90deg,transparent_2%,#000_45%)]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-night via-night/30 to-night/40" />
+      <div className="absolute inset-0 bg-[url('/hero-flower-light.jpg')] bg-cover bg-[40%_50%] md:left-[22%] md:[mask-image:linear-gradient(90deg,transparent_2%,#000_45%)]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-white via-white/35 to-transparent md:bg-gradient-to-r md:via-white/20" />
 
       {/* Hero Content */}
       <div className="under-sheet shell relative z-10 pt-32">
@@ -16,7 +16,7 @@ const AboutHero: React.FC = () => {
 
         <div className="hero-after mt-9 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
           <div>
-            <p className="max-w-[580px] text-lg leading-normal text-white/90 md:text-[22px]">
+            <p className="max-w-[580px] text-lg leading-normal text-ink-2 md:text-[22px]">
               The companies that shape industries
               <br className="hidden sm:block" />{" "}
               aren't the ones with the most resources.
@@ -38,24 +38,24 @@ const AboutHero: React.FC = () => {
                     key={index}
                     src={`https://images.unsplash.com/${photo}?w=100`}
                     alt=""
-                    className="h-11 w-11 rounded-full border-2 border-night object-cover"
+                    className="h-11 w-11 rounded-full border-2 border-white object-cover"
                   />
                 ))}
               </div>
               <div>
                 <div className="mb-1.5 flex gap-1">
                   {[1, 2, 3, 4, 5].map((dot) => (
-                    <span key={dot} className="h-2 w-2 rounded-full bg-sky" />
+                    <span key={dot} className="h-2 w-2 rounded-full bg-amethyst" />
                   ))}
                 </div>
-                <p className="text-sm text-white/90">Trusted by 50+ companies</p>
+                <p className="text-sm text-ink-2">Trusted by 50+ companies</p>
               </div>
             </div>
           </div>
 
           {/* Branding */}
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e6e2f3] text-amethyst">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"

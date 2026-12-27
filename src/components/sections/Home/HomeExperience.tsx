@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const HomeExperience = () => {
   const heroSceneRef = useRef<HTMLDivElement>(null);
-  /** How far the camera has travelled into the helix, 0 to 1. */
+  /** How far the camera has flown into the light, 0 to 1. */
   const dive = useRef(0);
 
   useLayoutEffect(() => {
@@ -88,14 +88,14 @@ const HomeExperience = () => {
             0,
           );
 
-          // The camera flies into the helix while the photograph swells behind it
+          // The camera flies through the keyhole between the wings
           timeline.to(dive, { current: 1, duration: 1.9, ease: "none" }, 0);
           timeline.to(
             visual,
             { scale: isMobile ? 1.25 : 1.5, duration: 1.9, ease: "none" },
             0,
           );
-          timeline.to(veil, { opacity: 0.5, duration: 0.5, ease: "none" }, 0.5);
+          timeline.to(veil, { opacity: 0.35, duration: 0.5, ease: "none" }, 0.5);
 
           // Reveal final statement
           timeline.to(
@@ -136,14 +136,14 @@ const HomeExperience = () => {
   }, []);
 
   return (
-    <div className="relative isolate w-full bg-night">
+    <div className="relative isolate w-full bg-paper">
       {/* HERO SCENE */}
       <div ref={heroSceneRef} className="hero-scene relative z-10 h-svh w-full">
         <HeroSection progress={dive} />
       </div>
 
       {/* STORY OVERLAPS HERO */}
-      <div className="relative z-20 -mt-[100vh] w-full overflow-clip rounded-tl-[var(--petal)]">
+      <div className="relative z-20 -mt-[100vh] w-full overflow-clip rounded-tl-[var(--petal)] shadow-[0_-30px_80px_-50px_rgb(33_26_66/0.45)]">
         <Story />
       </div>
     </div>

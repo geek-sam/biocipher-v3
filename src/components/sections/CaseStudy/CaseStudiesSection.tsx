@@ -149,7 +149,7 @@ const CaseStudyCard = ({
     <article className={flip ? "md:mt-28" : ""}>
       {/* Image */}
       <div
-        className={`group relative aspect-[4/3.3] overflow-hidden bg-night ${flip ? "petal-flip" : "petal"}`}
+        className={`group relative aspect-[4/3.3] overflow-hidden bg-mist ${flip ? "petal-flip" : "petal"}`}
       >
         <img
           src={study.image}
@@ -157,11 +157,11 @@ const CaseStudyCard = ({
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]"
         />
-        <div className="absolute inset-0 bg-night/35 transition-colors duration-500 group-hover:bg-night/50" />
+        <div className="absolute inset-0 bg-[radial-gradient(56%_34%_at_50%_50%,rgb(255_255_255/0.92)_20%,rgb(255_255_255/0.55)_55%,transparent)] transition-opacity duration-500 group-hover:opacity-85" />
 
         {/* Brand Name */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="title text-center text-[clamp(2rem,3.4vw,3.5rem)] text-white">
+          <span className="title text-center text-[clamp(2rem,3.4vw,3.5rem)] text-ink">
             {study.brand === "Lightspeed" && "●●● "}
             {study.brand === "Sitemark" && "✳ "}
             {study.brand === "Hamilton" && "✳ "}

@@ -103,7 +103,7 @@ const ArticleCard: React.FC<{ article: Article; flip: boolean }> = ({
   flip,
 }) => {
   return (
-    <article className={`group relative isolate aspect-[1.05/1] cursor-pointer overflow-hidden bg-night text-white sm:aspect-[1.3/1] ${flip ? "petal-flip" : "petal"}`}>
+    <article className={`group relative isolate aspect-[1.05/1] cursor-pointer overflow-hidden bg-mist text-ink sm:aspect-[1.3/1] ${flip ? "petal-flip" : "petal"}`}>
       {/* Background Image */}
       <img
         src={article.image}
@@ -112,25 +112,25 @@ const ArticleCard: React.FC<{ article: Article; flip: boolean }> = ({
       />
 
       {/* Image Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-white from-22% via-white/80 via-45% to-white/10 to-75%" />
 
       {/* Category */}
       <div className="absolute top-7 left-8 z-10 md:top-9 md:left-12">
-        <span className="inline-flex items-center gap-2.5 text-base font-medium">
-          <span className="h-3.5 w-3.5 rounded-full border-[3px] border-orchid" />
+        <span className="inline-flex items-center gap-2.5 rounded-[14px_4px] bg-white/85 px-4 py-2 text-base font-medium">
+          <span className="h-3.5 w-3.5 rounded-full border-[3px] border-ring" />
           {article.category}
         </span>
       </div>
 
       {/* Article Content */}
       <div className="absolute inset-x-0 bottom-0 z-10 p-7 md:p-10">
-        <p className="mb-2 text-[15px] text-white/85">{article.date}</p>
+        <p className="mb-2 text-[15px] text-ink-2">{article.date}</p>
 
         <h3 className="title max-w-[19em] text-[22px] md:text-[clamp(1.5rem,2.1vw,2.1rem)]">
           {article.title}
         </h3>
 
-        <div className="mt-4 flex items-center gap-2 text-sky">
+        <div className="mt-4 flex items-center gap-2 text-azure">
           <span className="text-base font-semibold">Read article</span>
           <span className="text-lg transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
         </div>
@@ -158,7 +158,7 @@ const Insights: React.FC = () => {
             Insights.
           </Scan>
 
-          <p className="lede mt-7 max-w-[26em] text-white/85">
+          <p className="lede mt-7 max-w-[26em] text-ink-2">
             Lessons, frameworks, and honest
             <br />
             takes on what it actually takes to grow.
@@ -169,26 +169,26 @@ const Insights: React.FC = () => {
       <div className="sheet bg-mist">
         <div className="shell pt-10 pb-28 md:pt-16 md:pb-40">
         {/* Featured Hero Article */}
-        <article className="petal group relative isolate mb-10 min-h-[480px] cursor-pointer overflow-hidden bg-night text-white md:mb-14 md:aspect-[2/1] md:min-h-0">
+        <article className="petal group relative isolate mb-10 min-h-[480px] cursor-pointer overflow-hidden bg-mist text-ink md:mb-14 md:aspect-[2/1] md:min-h-0">
           <img
             src={featuredArticle.image}
             alt={featuredArticle.title}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-night via-night/25 to-night/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white from-22% via-white/80 via-45% to-white/10 to-75%" />
 
           {/* Category */}
           <div className="absolute top-8 left-8 z-10 md:top-12 md:left-16">
-            <span className="flex items-center gap-2.5 text-base font-medium">
-              <span className="h-3.5 w-3.5 rounded-full border-[3px] border-orchid" />
+            <span className="flex items-center gap-2.5 rounded-[14px_4px] bg-white/85 px-4 py-2 text-base font-medium">
+              <span className="h-3.5 w-3.5 rounded-full border-[3px] border-ring" />
               {featuredArticle.category}
             </span>
           </div>
 
           {/* Featured Content */}
           <div className="absolute bottom-0 left-0 z-10 p-7 md:p-14">
-            <p className="mb-3 text-base text-white/85">
+            <p className="mb-3 text-base text-ink-2">
               {featuredArticle.date}
             </p>
 
@@ -209,7 +209,7 @@ const Insights: React.FC = () => {
                 <p className="text-base font-semibold">
                   {featuredArticle.author}
                 </p>
-                <p className="text-sm text-white/80">
+                <p className="text-sm text-ink-2">
                   {featuredArticle.authorRole}
                 </p>
               </div>

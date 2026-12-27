@@ -9,7 +9,7 @@ export interface StageState {
   audience: "clinician" | "patient";
 }
 
-const DOT = { blue: "#5cc3f2", orchid: "#cf97de", grey: "#a9b8dc" };
+const DOT = { blue: "#1f94cc", orchid: "#ab7eb7", grey: "#7aaad3" };
 /** Seconds for one focus pull, and for a scene to play itself through. */
 const PULL = 1.5;
 const PLAY = 6;
@@ -48,7 +48,7 @@ const defocus = /* glsl */ `
     gl_FragColor = weight > 0.01 ? sum / weight : textureLod(tScene, vUv, 1.0);
   }
 `;
-/** Film: focus, bloom, haze behind the subject, tone curve, grain. */
+/** Print: focus, then light laid on white paper as colour. */
 const finish = /* glsl */ `
   ${LENS}
   uniform sampler2D tSoft; uniform vec2 uCentre; uniform float uLight; uniform float uWarm;
@@ -72,26 +72,37 @@ const finish = /* glsl */ `
       bloom += max(vec3(0.0), textureLod(tScene, vUv + o * 8.0, 3.0).rgb - 0.35) * 0.09;
       bloom += max(vec3(0.0), textureLod(tScene, vUv + o * 30.0, 5.0).rgb - 0.12) * 0.09;
     }
-    // haze lit from behind the subject, falling away into the dark
+    // soft wash of the wing colours behind the subject
     vec2 q = (gl_FragCoord.xy - uCentre * uSize) / uSize.y;
     float drift = noise(q * 2.2 + uTime * 0.03) * 0.6 + noise(q * 5.0 - uTime * 0.04) * 0.4;
     float beam = exp(-dot(q, q) * 4.2) * (0.5 + drift * 0.9);
     vec2 s = q - vec2(0.42, 0.36);
-    vec3 back = vec3(0.0052, 0.0036, 0.0155);
-    back += mix(vec3(0.010, 0.024, 0.060), vec3(0.030, 0.014, 0.054), uWarm) * beam;
-    back += vec3(0.007, 0.024, 0.040) * exp(-dot(s, s) * 5.0) * (0.4 + drift * 0.6);
-    vec3 col = back * (1.0 - scene.a) + (scene.rgb + bloom) * uLight;
-    col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
-    col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
-    col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.022;
+    vec3 paper = vec3(0.961, 0.976, 0.992);
+    paper = mix(paper, mix(vec3(0.80, 0.90, 0.975), vec3(0.885, 0.85, 0.955), uWarm), beam * 0.85);
+    paper = mix(paper, vec3(0.80, 0.915, 0.985), exp(-dot(s, s) * 5.0) * (0.35 + drift * 0.4));
+    // on white, brighter light means denser colour
+    float open = 1.0 - scene.a;
+    vec3 glow = max(vec3(0.0), (scene.rgb - scene.a * 1.7) * open + bloom * 0.45) * uLight;
+    float peak = max(glow.r, max(glow.g, glow.b));
+    vec3 hue = glow / max(peak, 0.0001);
+    // every light prints in the logo's own blues, violets and orchid
+    vec3 ink = mix(vec3(0.07, 0.53, 0.78), vec3(0.42, 0.38, 0.72), smoothstep(0.12, 0.42, hue.r));
+    ink = mix(ink, vec3(0.62, 0.38, 0.70), smoothstep(0.4, 0.75, hue.r));
+    vec3 col = mix(paper, ink, (1.0 - exp(-peak * 1.9)) * 0.92);
+    // solid things keep their own light
+    vec3 body = scene.rgb / max(scene.a, 0.001) * 1.15;
+    body = (body * (2.51 * body + 0.03)) / (body * (2.43 * body + 0.59) + 0.14);
+    body = pow(clamp(body, 0.0, 1.0), vec3(1.0 / 2.2));
+    col = mix(col, body, scene.a * uLight);
+    col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.012;
     gl_FragColor = vec4(col, 1.0);
   }
 `;
 
-/** Softboxes in a dark studio, for glass and metal to reflect. */
+/** Softboxes in a bright studio, for glass and metal to reflect. */
 function studio() {
   const room = new THREE.Scene();
-  room.background = new THREE.Color(0x05040c);
+  room.background = new THREE.Color(0x8f9dbd);
   const box = (hex: number, power: number, at: [number, number, number], size: [number, number]) => {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(...size),
@@ -332,8 +343,8 @@ export default function LabStage({
           const left = clamp(((spot.x + 1) / 2) * w - wide / 2, 12, w - wide - 12);
           const top = ((1 - spot.y) / 2) * h - 15;
           pen.globalAlpha = seen;
-          pen.fillStyle = "rgba(24,18,52,0.72)";
-          pen.strokeStyle = "rgba(170,190,235,0.26)";
+          pen.fillStyle = "rgba(255,255,255,0.9)";
+          pen.strokeStyle = "rgba(87,74,142,0.22)";
           pen.beginPath();
           pen.roundRect(left, top, wide, 30, [12, 4, 12, 4]);
           pen.fill();
@@ -342,7 +353,7 @@ export default function LabStage({
           pen.beginPath();
           pen.arc(left + 14, top + 15, 3, 0, Math.PI * 2);
           pen.fill();
-          pen.fillStyle = "#fff";
+          pen.fillStyle = "#211a42";
           pen.fillText(label.text, left + 24, top + 20);
         }
       }

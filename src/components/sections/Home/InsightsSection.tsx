@@ -32,7 +32,7 @@ const InsightCard = ({ insight, flip }: InsightCardProps) => {
   return (
     <a
       href={`/insights/${insight.slug}`}
-      className={`on-night group relative isolate block aspect-[0.78] min-h-[380px] overflow-hidden bg-night text-white ${flip ? "petal-flip md:mt-20" : "petal"}`}
+      className={`group relative isolate block aspect-[0.78] min-h-[380px] overflow-hidden bg-mist text-ink ${flip ? "petal-flip md:mt-20" : "petal"}`}
     >
       {/* Background Image */}
       <img
@@ -43,11 +43,11 @@ const InsightCard = ({ insight, flip }: InsightCardProps) => {
       />
 
       {/* Image Overlay */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 to-night/20" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-white from-22% via-white/80 via-45% to-white/10 to-75%" />
 
       {/* Category Badge */}
       <div className="absolute top-8 right-8 left-8 md:left-12">
-        <span className="inline-flex items-center gap-3 text-base font-medium text-white">
+        <span className="inline-flex items-center gap-3 text-base w-fit rounded-[14px_4px] bg-white/85 py-1 pr-4 pl-1 font-medium text-ink">
           <span className="flex h-10 w-10 items-center justify-center rounded-[14px_4px] bg-white text-night">
             <CategoryIcon category={insight.category} />
           </span>
@@ -58,7 +58,7 @@ const InsightCard = ({ insight, flip }: InsightCardProps) => {
 
       {/* Card Content */}
       <div className="absolute inset-x-0 bottom-0 p-8 md:p-10">
-        <p className="mb-3 text-[15px] text-white/85">
+        <p className="mb-3 text-[15px] text-ink-2">
           {insight.date}
         </p>
 
@@ -68,11 +68,11 @@ const InsightCard = ({ insight, flip }: InsightCardProps) => {
 
         {/* Hover Indicator */}
         <div className="mt-4 flex items-center gap-2 overflow-hidden">
-          <span className="text-base font-semibold text-sky">
+          <span className="text-base font-semibold text-azure">
             Read insight
           </span>
 
-          <span className="text-lg text-sky transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
+          <span className="text-lg text-azure transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">
             ↗
           </span>
         </div>

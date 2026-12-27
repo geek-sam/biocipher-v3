@@ -214,7 +214,7 @@ const readout: Builder = () => {
   const gap = 0.225;
   const slab = new THREE.Mesh(
     new RoundedBoxGeometry(COLS * gap + 0.1, 0.12, ROWS * gap + 0.1, 3, 0.03),
-    new THREE.MeshStandardMaterial({ color: 0x1b1836, roughness: 0.42, metalness: 0.75 }),
+    new THREE.MeshStandardMaterial({ color: 0xdfe7f2, roughness: 0.4, metalness: 0.1 }),
   );
   slab.position.y = -0.075;
   tilt.add(slab);
@@ -230,9 +230,9 @@ const readout: Builder = () => {
       map: sheet(128, 128, (g) => {
         const fill = g.createRadialGradient(58, 54, 4, 64, 64, 64);
         fill.addColorStop(0, "#ffffff");
-        fill.addColorStop(0.45, "#c4c4c4");
-        fill.addColorStop(0.85, "#6a6a6a");
-        fill.addColorStop(1, "#202020");
+        fill.addColorStop(0.45, "#ececec");
+        fill.addColorStop(0.85, "#c2c2c2");
+        fill.addColorStop(1, "#8e8e8e");
         g.fillStyle = fill;
         g.fillRect(0, 0, 128, 128);
       }),
@@ -282,7 +282,7 @@ const readout: Builder = () => {
   ring.position.set(-W / 2 + crossing * W, line, 0);
   const tip = motes([{ a: V(), r: 0.09, hex: 0xe5b5f2 }], { gain: 1.8, twinkle: 0 });
   graph.add(dash, ring, tip);
-  const dark = new THREE.Color(0x0d0a22);
+  const empty = new THREE.Color(0xc3d0e4);
   const tint = new THREE.Color();
   return {
     root,
@@ -295,8 +295,8 @@ const readout: Builder = () => {
       for (let i = 0; i < n; i++) {
         const on = rnd(i, 1) > 0.42;
         const v = on ? sigmoid(now, 0.42 + rnd(i, 3) * 0.3) * (1 + 0.08 * Math.sin(time * 2 + i)) : 0.03;
-        tint.setHex(rnd(i, 2) > 0.74 ? 0xa678c0 : 0x3b93c9).multiplyScalar((0.35 + rnd(i, 6) * 0.75) * v);
-        pools.setColorAt(i, tint.add(dark));
+        tint.setHex(rnd(i, 2) > 0.74 ? 0xa678c0 : 0x3b93c9).multiplyScalar(0.75 + rnd(i, 6) * 0.6);
+        pools.setColorAt(i, tint.lerp(empty, 1 - Math.min(1, v)));
       }
       pools.instanceColor!.needsUpdate = true;
       dial(glow, "uGain", ramp(now, 0.35, 0.8) * 0.42);
@@ -308,7 +308,7 @@ const readout: Builder = () => {
   };
 };
 
-const FOUR = [0x5cc3f2, 0xc98ad9, 0x9fb0ff, 0xd9ecfb];
+const FOUR = [0x27a5de, 0xb46fc6, 0x5a56b8, 0x7fc4ec];
 /** Sequencing as the instrument sees it: clusters firing, then reads falling into register. */
 const reads: Builder = () => {
   const root = new THREE.Group();
